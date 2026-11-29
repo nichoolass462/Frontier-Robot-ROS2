@@ -8,18 +8,11 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(robot_interface REQUIRED)
 find_package(rclcpp REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
-
-set(msg_files
-  "msg/Move.msg"
-)
-
-rosidl_generate_interfaces(${PROJECT_NAME}
-  ${msg_files}
-)
 
 ament_export_dependencies(rosidl_default_runtime)
 
@@ -29,12 +22,9 @@ target_include_directories(controller_node PUBLIC
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
 target_compile_features(controller_node PUBLIC c_std_17 cxx_std_20)  # Require C17 and C++20
 
-rosidl_get_typesupport_target(cpp_typesupport_target
-${PROJECT_NAME} rosidl_typesupport_cpp)
-
 target_link_libraries(controller_node PUBLIC
   rclcpp::rclcpp
-  "${cpp_typesupport_target}"
+  robot_interface::robot_interface
   )
 
 install(TARGETS controller_node

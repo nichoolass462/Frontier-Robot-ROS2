@@ -3,14 +3,14 @@
 #include <unistd.h>
 #include "rclcpp/rclcpp.hpp"
 
-#include "controller/msg/move.hpp"
+#include "robot_interface/msg/move.hpp"
 
 using namespace std::chrono_literals;
 
 class bot_controller : public rclcpp::Node
 {
   private:
-    rclcpp::Publisher<controller::msg::Move>::SharedPtr bot_controller_publisher_;
+    rclcpp::Publisher<robot_interface::msg::Move>::SharedPtr bot_controller_publisher_;
     rclcpp::TimerBase::SharedPtr timer_;
     struct termios old_settings;
 
@@ -22,8 +22,8 @@ class bot_controller : public rclcpp::Node
       return key;
     }
 
-    controller::msg::Move get_message(){
-      auto message = controller::msg::Move();
+    robot_interface::msg::Move get_message(){
+      auto message = robot_interface::msg::Move();
 
       char key = get_key();
       switch(key){
@@ -76,7 +76,7 @@ class bot_controller : public rclcpp::Node
       tcsetattr(STDIN_FILENO, TCSANOW, &new_settings);
 
       bot_controller_publisher_ = 
-        this->create_publisher<controller::msg::Move>("movement", 10);
+        this->create_publisher<robot_interface::msg::Move>("movement", 10);
 
       timer_ = this->create_wall_timer(10ms, [this](){send_message();});
     }
