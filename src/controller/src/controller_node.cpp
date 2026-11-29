@@ -1,8 +1,9 @@
 #include <cstdio>
 #include <termios.h>
 #include <unistd.h>
-#include "rclcpp/rclcpp.hpp"
+#include <memory>
 
+#include "rclcpp/rclcpp.hpp"
 #include "robot_interface/msg/move.hpp"
 
 using namespace std::chrono_literals;
@@ -56,6 +57,12 @@ class bot_controller : public rclcpp::Node
 
     void send_message(){
       auto message = get_message();
+      if(message.direction == message.DIRECTION_QUIT){
+        RCLCPP_INFO(get_logger(), "Quitting...");
+        rclcpp::shutdown();
+        return;
+      }
+
       if(message.direction != message.STOP){
         RCLCPP_INFO(this->get_logger(), "Movement : %s", message.name.c_str());
       }

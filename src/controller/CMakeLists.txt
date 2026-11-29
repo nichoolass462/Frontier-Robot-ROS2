@@ -7,14 +7,11 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(rosidl_default_generators REQUIRED)
 find_package(robot_interface REQUIRED)
 find_package(rclcpp REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
-
-ament_export_dependencies(rosidl_default_runtime)
 
 add_executable(controller_node src/controller_node.cpp)
 target_include_directories(controller_node PUBLIC
