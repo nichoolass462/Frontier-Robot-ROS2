@@ -65,8 +65,8 @@ class bot_controller : public rclcpp::Node
 
       if(message.direction != message.STOP){
         RCLCPP_INFO(this->get_logger(), "Movement : %s", message.name.c_str());
+        bot_controller_publisher_->publish(message);
       }
-      bot_controller_publisher_->publish(message);
     }
 
   public:
