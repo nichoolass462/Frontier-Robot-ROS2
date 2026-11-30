@@ -1,0 +1,10 @@
+
+build/
+install/
+log/
+.vscode/browse.vc.db*
+
+.vscode/
+build/
+install/
+log/
