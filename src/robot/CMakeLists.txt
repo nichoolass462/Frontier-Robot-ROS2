@@ -10,7 +10,14 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(robot_interface REQUIRED)
 
-add_executable(robot_node src/robot_node.cpp)
+add_executable(robot_node 
+  src/robot_node.cpp
+  src/bot_controls.cpp
+  src/map.cpp)
+
+target_include_directories(robot_node PRIVATE
+${CMAKE_CURRENT_SOURCE_DIR}/include)
+
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
