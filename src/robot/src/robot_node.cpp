@@ -16,6 +16,7 @@ class robot_node : public rclcpp::Node
         void move_robot(const robot_interface::msg::Move &msg){
             if(auto dir = move_where(msg)){
                 robot.move(*dir);
+                std::cout << "\x1B[2J\x1B[H";
                 robot.print();
             }
         }
