@@ -11,5 +11,4 @@ string NAME_DOWN = "DOWN"
 string NAME_RIGHT = "RIGHT"
 
 uint8 direction
-uint8 valud
 string name
